@@ -167,6 +167,13 @@
       border: none;
     }
 
+    .new-message-btn {
+      padding-top: 15px;
+      padding-bottom: 15px;
+      padding-left: 25px;
+      padding-right: 25px;
+    }
+
     .btn-primary {
       background: var(--primary-color);
       color: white;
@@ -223,6 +230,93 @@
     .filter-group {
       display: flex;
       gap: 12px;
+    }
+
+    .level-filter {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      background: white;
+      font-size: 13px;
+      color: var(--text-secondary);
+      flex-wrap: wrap;
+    }
+
+    .level-filter label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 500;
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+
+    .level-filter input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--primary-color);
+      cursor: pointer;
+    }
+
+    .level-dropdown {
+      position: relative;
+      min-width: 170px;
+    }
+
+    .level-dropdown-toggle {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      background: white;
+      font-size: 13px;
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+
+    .level-dropdown-toggle .material-icons {
+      font-size: 18px;
+      color: var(--text-secondary);
+    }
+
+    .level-dropdown-menu {
+      position: absolute;
+      top: calc(100% + 6px);
+      right: 0;
+      min-width: 200px;
+      background: white;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+      padding: 10px;
+      display: none;
+      z-index: 20;
+    }
+
+    .level-dropdown-menu.open {
+      display: block;
+    }
+
+    .level-dropdown-menu label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 6px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13px;
+      color: var(--text-primary);
+    }
+
+    .level-dropdown-menu label:hover {
+      background: rgba(12, 91, 130, 0.06);
     }
 
     .filter-select {
@@ -558,6 +652,63 @@
 
     .modal-body {
       padding: 25px;
+    }
+
+    .edit-action-modal {
+      max-width: 460px;
+    }
+
+    .edit-action-modal .modal-body {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .edit-action-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .edit-action-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-white);
+      cursor: pointer;
+      font-size: 14px;
+      transition: all 0.2s;
+    }
+
+    .edit-action-btn:hover {
+      border-color: var(--primary-color);
+      box-shadow: 0 2px 6px rgba(12, 91, 130, 0.15);
+    }
+
+    .edit-action-btn .material-icons {
+      color: var(--primary-color);
+    }
+
+    .resend-after-update {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 1px dashed var(--border-color);
+      background: rgba(12, 91, 130, 0.04);
+      margin-top: 10px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .resend-after-update input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--primary-color);
     }
 
     .form-group {
@@ -956,7 +1107,7 @@
             <span class="material-icons">campaign</span>
             <h1 class="page-title">Communication Board</h1>
           </div>
-          <button class="btn btn-primary" onclick="openModal()">
+          <button class="btn btn-primary new-message-btn" onclick="openModal()">
             <span class="material-icons">add</span>
             New Message
           </button>
@@ -975,6 +1126,17 @@
               <option>Medium</option>
               <option>Low</option>
             </select>
+            <div class="level-dropdown" data-level-filter>
+              <button class="level-dropdown-toggle" type="button" onclick="toggleLevelDropdown(this)">
+                <span class="level-dropdown-label">All Levels</span>
+                <span class="material-icons">expand_more</span>
+              </button>
+              <div class="level-dropdown-menu">
+                <label><input type="checkbox" value="L1" checked> Level 1</label>
+                <label><input type="checkbox" value="L2" checked> Level 2</label>
+                <label><input type="checkbox" value="L3" checked> Level 3</label>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -1024,16 +1186,16 @@
               <span class="material-icons">visibility</span>
             </button>
             <button class="icon-btn" title="Send Reminder">
-              <span class="material-icons">notifications</span>
+              <span class="material-icons">notification_important</span>
             </button>
             <button class="icon-btn" title="Download/Export">
               <span class="material-icons">file_download</span>
             </button>
-            <button class="icon-btn" title="Edit">
+            <button class="icon-btn" title="Edit" onclick="openEditActionModal(this)">
               <span class="material-icons">edit</span>
             </button>
-            <button class="icon-btn" title="Delete">
-              <span class="material-icons">delete</span>
+            <button class="icon-btn" title="Archive" onclick="confirmArchive(this)">
+              <span class="material-icons">archive</span>
             </button>
           </div>
         </div>
@@ -1083,16 +1245,16 @@
               <span class="material-icons">visibility</span>
             </button>
             <button class="icon-btn" title="Send Reminder">
-              <span class="material-icons">notifications</span>
+              <span class="material-icons">notification_important</span>
             </button>
             <button class="icon-btn" title="Download/Export">
               <span class="material-icons">file_download</span>
             </button>
-            <button class="icon-btn" title="Edit">
+            <button class="icon-btn" title="Edit" onclick="openEditActionModal(this)">
               <span class="material-icons">edit</span>
             </button>
-            <button class="icon-btn" title="Delete">
-              <span class="material-icons">delete</span>
+            <button class="icon-btn" title="Archive" onclick="confirmArchive(this)">
+              <span class="material-icons">archive</span>
             </button>
           </div>
         </div>
@@ -1133,16 +1295,16 @@
               <span class="material-icons">visibility</span>
             </button>
             <button class="icon-btn" title="Send Reminder">
-              <span class="material-icons">notifications</span>
+              <span class="material-icons">notification_important</span>
             </button>
             <button class="icon-btn" title="Download/Export">
               <span class="material-icons">file_download</span>
             </button>
-            <button class="icon-btn" title="Edit">
+            <button class="icon-btn" title="Edit" onclick="openEditActionModal(this)">
               <span class="material-icons">edit</span>
             </button>
-            <button class="icon-btn" title="Delete">
-              <span class="material-icons">delete</span>
+            <button class="icon-btn" title="Archive" onclick="confirmArchive(this)">
+              <span class="material-icons">archive</span>
             </button>
           </div>
         </div>
@@ -1197,6 +1359,27 @@
             <div class="stat-content">
               <span class="stat-value">89%</span>
               <span class="stat-label">Avg. Acknowledgment Rate</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="filter-bar">
+          <div class="search-box">
+            <input type="text" placeholder="Search messages...">
+            <span class="material-icons">search</span>
+          </div>
+          <div class="filter-group">
+            <div class="level-dropdown" data-level-filter>
+              <button class="level-dropdown-toggle" type="button" onclick="toggleLevelDropdown(this)">
+                <span class="level-dropdown-label">All Levels</span>
+                <span class="material-icons">expand_more</span>
+              </button>
+              <div class="level-dropdown-menu">
+                <label><input type="checkbox" value="L1" checked> Level 1</label>
+                <label><input type="checkbox" value="L2" checked> Level 2</label>
+                <label><input type="checkbox" value="L3" checked> Level 3</label>
+              </div>
             </div>
           </div>
         </div>
@@ -1275,7 +1458,7 @@
   <div class="modal-overlay hidden" id="composeModal" onclick="closeModal()">
     <div class="modal" onclick="event.stopPropagation()">
       <div class="modal-header">
-        <h3>
+        <h3 id="composeModalTitle">
           <span class="material-icons">edit</span>
           Compose New Message
         </h3>
@@ -1286,11 +1469,11 @@
       <div class="modal-body">
         <div class="form-group">
           <label>Message Title</label>
-          <input type="text" class="form-control" placeholder="Enter a clear, descriptive title">
+          <input type="text" class="form-control" id="messageTitleInput" placeholder="Enter a clear, descriptive title">
         </div>
         <div class="form-group">
           <label>Message Content</label>
-          <textarea class="form-control" placeholder="Enter your message content..."></textarea>
+          <textarea class="form-control" id="messageContentInput" placeholder="Enter your message content..."></textarea>
         </div>
         <div class="form-group">
           <label>Category (Optional)</label>
@@ -1414,9 +1597,40 @@
             </div>
           </div>
         </div>
+        <div class="resend-after-update" id="resendOption" style="display: none;">
+          <input type="checkbox" id="resendCheckbox">
+          <label for="resendCheckbox">Resend message after update</label>
+        </div>
         <div class="form-actions">
           <button class="btn btn-outline" onclick="closeModal()">Cancel</button>
-          <button class="btn btn-primary">Post Message</button>
+          <button class="btn btn-primary" id="composeModalSubmit">Post Message</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Action Modal -->
+  <div class="modal-overlay hidden" id="editActionModal" onclick="closeEditActionModal()">
+    <div class="modal edit-action-modal" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h3>
+          <span class="material-icons">edit</span>
+          Edit Message Options
+        </h3>
+        <button class="close-btn" onclick="closeEditActionModal()">
+          <span class="material-icons">close</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div>
+          <div style="font-weight: 600; color: var(--primary-dark); margin-bottom: 6px;">Selected Message</div>
+          <div id="editActionMessageTitle" style="font-size: 14px; color: var(--text-secondary);"></div>
+        </div>
+        <div class="edit-action-list">
+          <button class="edit-action-btn" onclick="handleUpdateMessage()">
+            <span class="material-icons">update</span>
+            Update Message
+          </button>
         </div>
       </div>
     </div>
@@ -1674,6 +1888,7 @@
   <script>
     // URL Links array
     let urlLinks = [];
+    let selectedMessage = null;
 
     // Set minimum date to today
     document.addEventListener('DOMContentLoaded', function() {
@@ -1682,6 +1897,50 @@
         const today = new Date();
         const minDate = new Date(today.getTime() + 5 * 60000); // 5 minutes from now
         dateInput.min = minDate.toISOString().split('T')[0];
+      }
+
+      document.querySelectorAll('[data-level-filter]').forEach((dropdown) => {
+        const menu = dropdown.querySelector('.level-dropdown-menu');
+        const checkboxes = dropdown.querySelectorAll('input[type="checkbox"]');
+        checkboxes.forEach((checkbox) => {
+          checkbox.addEventListener('change', () => updateLevelDropdownLabel(dropdown));
+        });
+        updateLevelDropdownLabel(dropdown);
+        if (menu) {
+          menu.addEventListener('click', (event) => event.stopPropagation());
+        }
+      });
+    });
+
+    function toggleLevelDropdown(button) {
+      const dropdown = button.closest('[data-level-filter]');
+      if (!dropdown) return;
+      const menu = dropdown.querySelector('.level-dropdown-menu');
+      if (!menu) return;
+      document.querySelectorAll('.level-dropdown-menu.open').forEach((openMenu) => {
+        if (openMenu !== menu) openMenu.classList.remove('open');
+      });
+      menu.classList.toggle('open');
+    }
+
+    function updateLevelDropdownLabel(dropdown) {
+      const label = dropdown.querySelector('.level-dropdown-label');
+      const checkboxes = dropdown.querySelectorAll('input[type="checkbox"]');
+      const selected = Array.from(checkboxes).filter((c) => c.checked).map((c) => c.value);
+      if (!label) return;
+      if (selected.length === 0) {
+        label.textContent = 'No Levels';
+      } else if (selected.length === checkboxes.length) {
+        label.textContent = 'All Levels';
+      } else {
+        label.textContent = selected.join(', ');
+      }
+    }
+
+    document.addEventListener('click', function(event) {
+      const insideDropdown = event.target.closest('[data-level-filter]');
+      if (!insideDropdown) {
+        document.querySelectorAll('.level-dropdown-menu.open').forEach((menu) => menu.classList.remove('open'));
       }
     });
 
@@ -1702,11 +1961,92 @@
 
     function openModal() {
       document.getElementById('composeModal').classList.remove('hidden');
-      selectSendNow(); // Reset to default
+      resetComposeModal();
     }
 
     function closeModal() {
       document.getElementById('composeModal').classList.add('hidden');
+    }
+
+    function resetComposeModal() {
+      const titleEl = document.getElementById('composeModalTitle');
+      const submitBtn = document.getElementById('composeModalSubmit');
+      const titleInput = document.getElementById('messageTitleInput');
+      const contentInput = document.getElementById('messageContentInput');
+      const resendOption = document.getElementById('resendOption');
+      const resendCheckbox = document.getElementById('resendCheckbox');
+
+      if (titleEl) {
+        titleEl.innerHTML = '<span class="material-icons">edit</span> Compose New Message';
+      }
+      if (submitBtn) {
+        submitBtn.textContent = 'Post Message';
+      }
+      if (titleInput) {
+        titleInput.value = '';
+      }
+      if (contentInput) {
+        contentInput.value = '';
+      }
+      if (resendOption) {
+        resendOption.style.display = 'none';
+      }
+      if (resendCheckbox) {
+        resendCheckbox.checked = false;
+      }
+
+      selectSendNow(); // Reset to default schedule
+    }
+
+    function openEditActionModal(triggerBtn) {
+      const card = triggerBtn.closest('.message-card');
+      const title = card ? card.querySelector('.card-title')?.textContent.trim() : '';
+      const content = card ? card.querySelector('.card-preview')?.textContent.trim() : '';
+
+      selectedMessage = { title, content };
+      const titleLabel = document.getElementById('editActionMessageTitle');
+      if (titleLabel) {
+        titleLabel.textContent = title || 'Selected Message';
+      }
+
+      document.getElementById('editActionModal').classList.remove('hidden');
+    }
+
+    function closeEditActionModal() {
+      document.getElementById('editActionModal').classList.add('hidden');
+    }
+
+    function handleUpdateMessage() {
+      closeEditActionModal();
+      document.getElementById('composeModal').classList.remove('hidden');
+
+      const titleEl = document.getElementById('composeModalTitle');
+      const submitBtn = document.getElementById('composeModalSubmit');
+      const titleInput = document.getElementById('messageTitleInput');
+      const contentInput = document.getElementById('messageContentInput');
+      const resendOption = document.getElementById('resendOption');
+      const resendCheckbox = document.getElementById('resendCheckbox');
+
+      if (titleEl) {
+        titleEl.innerHTML = '<span class="material-icons">edit</span> Update Message';
+      }
+      if (submitBtn) {
+        submitBtn.textContent = 'Update Message';
+      }
+      if (titleInput) {
+        titleInput.value = selectedMessage?.title || '';
+      }
+      if (contentInput) {
+        contentInput.value = selectedMessage?.content || '';
+      }
+      if (resendOption) {
+        resendOption.style.display = 'flex';
+      }
+      if (resendCheckbox) {
+        resendCheckbox.checked = false;
+      }
+
+      selectSendNow();
     }
 
     function selectSendNow() {
@@ -1886,6 +2226,14 @@
         }
       } else if (preview) {
         preview.style.display = 'none';
+      }
+    }
+
+    function confirmArchive(button) {
+      const card = button.closest('.message-card');
+      const title = card ? card.querySelector('.card-title')?.textContent.trim() : 'this message';
+      if (confirm(`Archive "${title}"?`)) {
+        alert(`"${title}" archived successfully.`);
       }
     }
   </script>
